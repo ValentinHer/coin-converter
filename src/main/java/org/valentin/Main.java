@@ -1,17 +1,53 @@
 package org.valentin;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Map;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Scanner input = new Scanner(System.in);
+
+        int count = 1;
+
+        while (count !=  0) {
+            // Mostrar opciones
+            UserInterface.showInterface();
+
+            int option = input.nextInt();
+
+            // Validar opción ingresada
+            if (option == 0) break;
+            if (option < 0 || option > 10) {
+                System.out.println("\nIngrese una opción válida");
+                continue;
+            }
+
+            String currencyFrom = "";
+            String currencyTo = "";
+
+            Map<String, String> currencies = CurrencyOptions.getCurrencies(option);
+
+            // Recorrer Map con llave => valor para realizar el cambio de moneda y
+            // guardarlos en variables
+            for (Map.Entry<String, String> currency : currencies.entrySet()) {
+                currencyFrom = currency.getKey();
+                currencyTo = currency.getValue();
+            }
+
+            // Obtener valor de la divisa
+            double currencyValue = CurrencyConverter.getConversionRates(currencyFrom, currencyTo);
+
+            System.out.println("\nIngresa la cantidad que quieres intercambiar:");
+            double amount = input.nextDouble();
+
+            // Calcular cantidad total del intercambio en base a la divisa
+            double total = CoinCalculator.getAmountFromCurrency(currencyValue, amount);
+
+            System.out.println("\n Total del cambio: " + total);
+
+            count = option;
         }
+
     }
 }
